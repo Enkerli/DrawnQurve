@@ -1288,6 +1288,7 @@ void DrawnCurveProcessor::getStateInformation (juce::MemoryBlock& destData)
 
 void DrawnCurveProcessor::setStateInformation (const void* data, int sizeInBytes)
 {
+    stateNotifier.restored();   // a load is the new starting point, not an edit
     std::unique_ptr<juce::XmlElement> xml (getXmlFromBinary (data, sizeInBytes));
     if (! xml) return;
 

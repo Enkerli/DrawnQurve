@@ -8,6 +8,7 @@
 namespace juce { class MidiOutput; }
 #include "Engine/GestureEngine.hpp"
 #include "Engine/GestureCaptureSession.hpp"
+#include "StateNotifier.h"
 
 /**
  * @file PluginProcessor.h
@@ -376,6 +377,9 @@ private:
     std::atomic<bool>  _userManualPauseInSync { false };
 
     void hiResTimerCallback() override;
+
+    // Last, so it stops first: tells the host when state outside the parameters changes.
+    enkerli::StateNotifier stateNotifier { *this };
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (DrawnCurveProcessor)
 };
