@@ -36,11 +36,11 @@ if(NOT JUCE_FOUND)
         add_subdirectory("${JUCE_PATH}" JUCE)   # local path/symlink (dev machines)
     else()
         # No local JUCE (e.g. CI) — fetch it, matching the enkerli-juce archetype.
-        message(STATUS "JUCE not found locally — fetching juce-framework/JUCE 8.0.13")
+        message(STATUS "JUCE not found locally — fetching juce-framework/JUCE 9.0.7")
         include(FetchContent)
         FetchContent_Declare(JUCE
             GIT_REPOSITORY https://github.com/juce-framework/JUCE.git
-            GIT_TAG        8.0.13
+            GIT_TAG        9.0.7
             GIT_SHALLOW    TRUE)
         FetchContent_MakeAvailable(JUCE)
     endif()
@@ -62,7 +62,7 @@ endif()
 if(IS_IOS)
     set(CMAKE_OSX_DEPLOYMENT_TARGET "16.0" CACHE STRING "Minimum iOS deployment version")
 elseif(IS_MACOS)
-    set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Minimum macOS deployment version")
+    set(CMAKE_OSX_DEPLOYMENT_TARGET "12.0" CACHE STRING "Minimum macOS deployment version")
 endif()
 
 # ── Plugin target ─────────────────────────────────────────────────────────────
@@ -391,7 +391,6 @@ target_compile_definitions(DrawnCurve
         JUCE_WEB_BROWSER=1
         JUCE_USE_CURL=0
         JUCE_VST3_CAN_REPLACE_VST2=0
-        JUCE_DISPLAY_SPLASH_SCREEN=0
         # Enable per-lane playback parameters (speed multiplier, direction, sync group).
         # Remove to compile without per-lane playback support.
         DC_HAVE_PER_LANE_PLAYBACK_PARAMS=1
