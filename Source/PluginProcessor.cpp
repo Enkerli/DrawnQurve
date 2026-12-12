@@ -1336,6 +1336,12 @@ void DrawnCurveProcessor::setStateInformation (const void* data, int sizeInBytes
         return snap;
     };
 
+    // Start from empty. The loop below only fills slots the saved state has,
+    // so without this a project with fewer curves than the one already loaded
+    // kept the old extra curves playing (and their Note Ons hanging).
+    // clearAllSnapshots also queues Note Offs for anything that was sounding.
+    clearAllSnapshots();
+
     for (int L = 0; L < kMaxLanes; ++L)
     {
         // v3 layout: per-qurve prefixes + a per-lane qurve count.
