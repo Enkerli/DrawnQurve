@@ -208,25 +208,25 @@ juce_add_binary_data(DrawnCurveFonts SOURCES
 target_link_libraries(DrawnCurve PRIVATE DrawnCurveFonts)
 
 # ── WebUI bundle (esbuild → BinaryData) ──────────────────────────────────────
-# The WebUI *source* lives in the music-suite monorepo (apps/drawnqurve) — single
+# The WebUI *source* lives in the mtilt-suite monorepo (apps/drawnqurve) — single
 # source shared with the standalone webapp; only the C++ editor (WebCurveEditor.*)
 # stays here. Default to the maintainer's sibling checkout; override per machine
 # in webui.local.cmake (gitignored). esbuild/react resolve from the monorepo's
 # hoisted node_modules, so the monorepo must be checked out and `npm install`ed.
-set(DRAWNQURVE_WEBUI_DIR "${CMAKE_SOURCE_DIR}/../music-suite/apps/drawnqurve"
-    CACHE PATH "Path to the DrawnQurve WebUI source (music-suite/apps/drawnqurve)")
+set(DRAWNQURVE_WEBUI_DIR "${CMAKE_SOURCE_DIR}/../mtilt-suite/apps/drawnqurve"
+    CACHE PATH "Path to the DrawnQurve WebUI source (mtilt-suite/apps/drawnqurve)")
 include("${CMAKE_CURRENT_SOURCE_DIR}/webui.local.cmake" OPTIONAL)
-# The default above assumes music-suite is a SIBLING checkout. Before failing,
+# The default above assumes mtilt-suite is a SIBLING checkout. Before failing,
 # probe the other supported layouts: this repo nested INSIDE the monorepo
-# (…/music-suite/DrawnQurve), a sibling named mtilt-suite (the repo's name
-# since its rename), and an MTILT_SUITE or MUSIC_SUITE environment variable
+# (…/mtilt-suite/DrawnQurve), a sibling still named music-suite (the folder's
+# name before the rename), and an MTILT_SUITE or MUSIC_SUITE environment variable
 # pointing at the monorepo checkout. webui.local.cmake still wins when present.
 if(NOT EXISTS "${DRAWNQURVE_WEBUI_DIR}/main.jsx")
-    foreach(_webui_cand "${CMAKE_SOURCE_DIR}/../apps/drawnqurve" "${CMAKE_SOURCE_DIR}/../mtilt-suite/apps/drawnqurve"
+    foreach(_webui_cand "${CMAKE_SOURCE_DIR}/../apps/drawnqurve" "${CMAKE_SOURCE_DIR}/../music-suite/apps/drawnqurve"
             "$ENV{MTILT_SUITE}/apps/drawnqurve" "$ENV{MUSIC_SUITE}/apps/drawnqurve")
         if(EXISTS "${_webui_cand}/main.jsx")
             set(DRAWNQURVE_WEBUI_DIR "${_webui_cand}" CACHE PATH
-                "Path to the DrawnQurve WebUI source (music-suite/apps/drawnqurve)" FORCE)
+                "Path to the DrawnQurve WebUI source (mtilt-suite/apps/drawnqurve)" FORCE)
             message(STATUS "DrawnQurve WebUI: found at ${_webui_cand}")
             break()
         endif()
@@ -238,8 +238,8 @@ set(WEBUI_DIST "${CMAKE_CURRENT_BINARY_DIR}/webui")
 if(NOT EXISTS "${WEBUI_DIR}/main.jsx")
     message(FATAL_ERROR
         "DrawnQurve WebUI source not found at ${WEBUI_DIR}. It now lives in the "
-        "music-suite monorepo (apps/drawnqurve). Check out music-suite next to this "
-        "repo, or set DRAWNQURVE_WEBUI_DIR in webui.local.cmake, or export MTILT_SUITE=/path/to/the/checkout. Layouts probed automatically: sibling checkout (../music-suite or ../mtilt-suite) and this repo nested inside the monorepo (../apps/drawnqurve).")
+        "mtilt-suite monorepo (apps/drawnqurve). Check out mtilt-suite next to this "
+        "repo, or set DRAWNQURVE_WEBUI_DIR in webui.local.cmake, or export MTILT_SUITE=/path/to/the/checkout. Layouts probed automatically: sibling checkout (../mtilt-suite or ../music-suite) and this repo nested inside the monorepo (../apps/drawnqurve).")
 endif()
 
 find_program(NPXCMD npx)
