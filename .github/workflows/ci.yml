@@ -10,6 +10,10 @@ on:
 # The build only reads the repository.
 permissions:
   contents: read
+  # macOS runners fail to clone public dependencies (JUCE, clap-wrapper:
+  # "could not read Username") when the token lacks this; it was in the
+  # repository default before the block was added.
+  packages: read
 
 jobs:
   build:
