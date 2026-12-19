@@ -1,0 +1,14 @@
+/* Fonts served from this site rather than Google Fonts, so loading DrawnQurve tells no third party a
+   visitor's IP address (MTILT security audit, finding 4). Latin subsets from @fontsource (SIL OFL 1.1, see OFL.txt). */
+@font-face { font-family: "Caveat"; font-style: normal; font-weight: 400; font-display: swap; src: url("./caveat-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Caveat"; font-style: normal; font-weight: 500; font-display: swap; src: url("./caveat-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Domine"; font-style: normal; font-weight: 400; font-display: swap; src: url("./domine-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Domine"; font-style: normal; font-weight: 500; font-display: swap; src: url("./domine-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Domine"; font-style: normal; font-weight: 600; font-display: swap; src: url("./domine-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Domine"; font-style: normal; font-weight: 700; font-display: swap; src: url("./domine-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter Tight"; font-style: italic; font-weight: 400; font-display: swap; src: url("./inter-tight-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 400; font-display: swap; src: url("./inter-tight-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter Tight"; font-style: italic; font-weight: 500; font-display: swap; src: url("./inter-tight-latin-500-italic.woff2") format("woff2"); }
+@font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 500; font-display: swap; src: url("./inter-tight-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 600; font-display: swap; src: url("./inter-tight-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 700; font-display: swap; src: url("./inter-tight-latin-700-normal.woff2") format("woff2"); }
