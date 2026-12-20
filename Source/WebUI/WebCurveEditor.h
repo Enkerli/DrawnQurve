@@ -11,6 +11,9 @@
 
 #include <juce_audio_utils/juce_audio_utils.h>
 #include "../PluginProcessor.h"
+#include <map>
+#include <utility>
+#include <vector>
 
 class WebCurveEditor : public juce::AudioProcessorEditor,
                        private juce::AudioProcessorValueTreeState::Listener,
@@ -50,6 +53,18 @@ private:
     void onJsEvent (const juce::String& eventId, const juce::Array<juce::var>& args);
 
     static juce::WebBrowserComponent::Options buildOptions (WebCurveEditor* owner);
+
+    // ── Qurves into the suite library ─────────────────────────────────────────
+    // Each qurve the page sends (drawn, recorded, typed, brought back from the
+    // shelf) waits here until it has been still for a moment, then goes into
+    // the library as a `qurve` item (Source/Library/QurveItem.hpp). Waiting
+    // keeps one item for a run of key presses rather than one per press.
+public:
+    void noteQurveMade (int lane, int qurve, std::vector<float> values);
+private:
+    void keepSettledQurves (bool now);
+    std::map<std::pair<int, int>, std::vector<float>> qurvesToKeep;
+    juce::uint32 lastQurveChangeMs { 0 };
 
     // ── Members ───────────────────────────────────────────────────────────────
     DrawnCurveProcessor& proc;
