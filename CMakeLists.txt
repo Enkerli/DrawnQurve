@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(DrawnCurve VERSION 1.0.0)
+project(DrawnCurve VERSION 1.1.0)
 # User-facing name is "DrawnQurve" — the cmake target remains "DrawnCurve"
 # to avoid breaking all target_* references.  PRODUCT_NAME and BUNDLE_ID
 # control the name visible to users and the App Store.
