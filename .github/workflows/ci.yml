@@ -18,3 +18,7 @@ permissions:
 jobs:
   build:
     uses: Enkerli/enkerli-juce/.github/workflows/build-plugin.yml@main
+    with:
+      # A run started by hand builds Windows too, so a branch can be checked
+      # there before it merges; pushes keep the Windows leg to main.
+      windows: ${{ github.event_name == 'workflow_dispatch' && 'always' || 'main' }}
