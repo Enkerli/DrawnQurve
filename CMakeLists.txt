@@ -257,6 +257,18 @@ if(NPXCMD)
         message(WARNING "no packages/ at ${_suite_root} — this WebUI bundle will not rebuild when @enkerli/* sources change")
     endif()
 
+    # Every file of the app is an input, found rather than listed: the suite's
+    # redesign (mtilt-suite a936007f, 2026-12-28) removed design/ui-primitives.jsx,
+    # scale-editor.jsx and juce-ipad.jsx, and a list naming them broke the build.
+    file(GLOB_RECURSE WEBUI_APP_SRC CONFIGURE_DEPENDS
+        "${WEBUI_DIR}/*.js" "${WEBUI_DIR}/*.jsx" "${WEBUI_DIR}/*.css" "${WEBUI_DIR}/*.html")
+    list(FILTER WEBUI_APP_SRC EXCLUDE REGEX "/(node_modules|dist)/")
+    if(EXISTS "${_suite_root}/packages/ui")
+        file(GLOB_RECURSE _ui_css CONFIGURE_DEPENDS "${_suite_root}/packages/ui/*.css" "${_suite_root}/packages/ui/*.js")
+        list(FILTER _ui_css EXCLUDE REGEX "/node_modules/")
+        list(APPEND WEBUI_PKG_SRC ${_ui_css})
+    endif()
+
     add_custom_command(
         OUTPUT  "${WEBUI_DIST}/bundle.js"
         # Build tag, written now so it reflects THIS bundle (see the script).
@@ -264,23 +276,23 @@ if(NPXCMD)
                     -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/write-build-tag.cmake"
         COMMAND "${NPXCMD}" esbuild "${WEBUI_DIR}/main.jsx"
                     --bundle
+                    # The same loaders as the app's own build (apps/drawnqurve/package.json):
+                    # the suite's CSS comes in as text that main.jsx adds to the page, so
+                    # fonts.css's url()s are fetched at run time (served below, /fonts/…)
+                    # instead of esbuild trying to bundle the .woff2 files, which failed on
+                    # every platform after the redesign (DrawnQurve run 52310726920).
+                    --conditions=source
+                    --loader:.css=text
+                    --loader:.svg=dataurl
                     "--inject:${WEBUI_DIR}/react-globals.js"
                     "--inject:${WEBUI_DIST}/build-tag.js"
                     "--define:process.env.NODE_ENV=\"production\""
                     --minify
                     "--outfile=${WEBUI_DIST}/bundle.js"
         DEPENDS
-            "${CMAKE_CURRENT_SOURCE_DIR}/cmake/write-build-tag.cmake" "${WEBUI_DIR}/main.jsx"
-                "${WEBUI_DIR}/juce-bridge.js"
-                "${WEBUI_DIR}/react-globals.js"
-                "${WEBUI_DIR}/index.html"
-                "${WEBUI_DIR}/design/tokens.jsx"
-                "${WEBUI_DIR}/design/engine.jsx"
-                "${WEBUI_DIR}/design/ui-primitives.jsx"
-                "${WEBUI_DIR}/design/curve-canvas.jsx"
-                "${WEBUI_DIR}/design/scale-editor.jsx"
-                "${WEBUI_DIR}/design/juce-ipad.jsx"
-                ${WEBUI_PKG_SRC}
+            "${CMAKE_CURRENT_SOURCE_DIR}/cmake/write-build-tag.cmake"
+            ${WEBUI_APP_SRC}
+            ${WEBUI_PKG_SRC}
         WORKING_DIRECTORY "${WEBUI_DIR}"
         COMMENT "Bundling WebUI with esbuild"
         VERBATIM
@@ -289,6 +301,7 @@ if(NPXCMD)
 endif()
 
 set_source_files_properties("${WEBUI_DIST}/bundle.js" PROPERTIES GENERATED TRUE)
+
 juce_add_binary_data(DrawnCurveWebUI
     HEADER_NAME BinaryDataWebUI.h
     NAMESPACE   BinaryData
